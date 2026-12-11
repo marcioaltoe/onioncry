@@ -42,3 +42,16 @@ two channels.
 - **mandatory**: The project `.claude/settings.json` sets
   `CLAUDE_CODE_AUTO_COMPACT_WINDOW=300000` and
   `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS=100000`. Effort stays medium.
+
+## TypeSafe AI / Jev
+
+Marcio's decision of 2026-12-11 10:15 BRT (ai-memory message `01a26499-22c0`)
+moved this rule from the global agent instructions to every repository that
+installs the `typesafe-ai` skill.
+
+- When a task involves programmable semantic judgment—such as routing, ranking, extraction, or verification—or explicitly mentions TypeSafe or Jev, load and follow the `typesafe-ai` skill before planning or changing code.
+- Treat the live TypeSafe documentation as the source of truth. Use `jev-latest` unless the user or task pins a model version, and never invent request or response fields.
+- Log the versioned `model` ID that each response reports. Once thresholds are tuned against a version, pin that ID instead of the alias, because the alias moves with new releases.
+- Keep questions and thresholds in one reviewable location and validate judgments against representative cases. Jev is strongest in English, so validate Portuguese or other non-English content before relying on its confidence.
+- Read `TYPESAFE_API_KEY` from the environment only. Never print or commit it, and do not make live API calls unless the task authorizes sending the data and incurring API usage.
+
